@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-162941-F6A8-pol-a401248-first-two-dense-divisor-block-minimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, write all positive divisors of $n$ exactly once in increasing order as $d_1<d_2<\\cdots<d_r$. Partition this list into maximal contiguous blocks by inserting a cut precisely between successive divisors $d_i$ and $d_{i+1}$ when $d_{i+1}>2d_i$. Denote the resulting blocks, in their order, by $B_1,\\ldots,B_m$.\n\nProve that for every positive integer $n$ and every $j\\in\\{1,\\ldots,m\\}$,\n$$\n|B_1|\\le |B_j|.\n$$\nIn the notation of OEIS A401248, $a(n)=\\min_{1\\le j\\le m}|B_j|$, and the first entry of row $n$ of A384222 is $|B_1|$. Thus the conjecture asserts $a(n)=\\operatorname{A384222}(n,1)$.",
+          "title": "Pol’s OEIS A401248 Conjecture 1 on the minimum length of the first 2-dense divisor block",
+          "value": "The conjecture identifies the minimum among all maximal 2-dense divisor-block lengths directly from the first block of the increasing divisor list."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，将其全部正因数各列一次，按递增顺序记为 $d_1<d_2<\\cdots<d_r$。当且仅当相邻因数满足 $d_{i+1}>2d_i$ 时，在这两个因数之间断开，将整个列表划分为极大的连续块。按顺序将所得各块记为 $B_1,\\ldots,B_m$。\n\n证明对每个正整数 $n$ 和每个 $j\\in\\{1,\\ldots,m\\}$，都有\n$$\n|B_1|\\le |B_j|.\n$$\n按照 OEIS A401248 的记号，$a(n)=\\min_{1\\le j\\le m}|B_j|$，而 A384222 第 $n$ 行的首项为 $|B_1|$。因此该猜想即 $a(n)=\\operatorname{A384222}(n,1)$。",
+          "title": "Pol 的 OEIS A401248 猜想 1：首个 2-稠密因数块的长度最小",
+          "value": "该猜想将正因数极大 2-稠密连续块的最小长度刻画为递增因数列表首块的长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Omar E. Pol"
+        ],
+        "locator": "OEIS A401248, FORMULA, Conjecture 1, attributed to Omar E. Pol on 28 October 2026. COMMENTS identifies the sequence with the least entry of row $n$ of A384222. EXAMPLE and MATHEMATICA specify the maximal contiguous blocks.",
+        "path": "README.md",
+        "prior_credit": "Omar E. Pol posed Conjecture 1 on 28 October 2026. TrureTuring supplies a complete formal proof in D5.S3.Factorization.TwoDenseDivisorBlockMinimum.result at commit 5c944556f920f3b2806b458e82866ad0544e7b5b. The theorem constructs the needed dense divisor factor internally and establishes the comparison for every positive integer and every actual maximal block.",
+        "revision": "7a7d77351525302bb0b37cf0bd1b97d43ed411ff",
+        "sha256": "57ae409b6c631723bd77c325d5c9968d901c0d7a28e4899decda42e852673260"
+      },
+      "state": "preparing",
+      "target_digest": "6f9c92e91756381f0bfdc7a7505e1278989207279eb0e5bb2acf57703067b931"
+    }
+  }
 }
