@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, write all positive divisors of $n$ exactly once in increasing order as $d_1<d_2<\\cdots<d_r$. Partition this list into maximal contiguous blocks by inserting a cut precisely between successive divisors $d_i$ and $d_{i+1}$ when $d_{i+1}>2d_i$. Denote the resulting blocks, in their order, by $B_1,\\ldots,B_m$.",
+      "id": "increasing-divisors-and-maximal-blocks",
+      "lean_fragment": "def polA401248DivisorBlocks (n : ℕ) : List (List ℕ) :=\n  (n.divisorsAntidiagonalList.map Prod.fst).splitBy\n    (fun a b => decide (b ≤ 2 * a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The variable $n$ ranges over all positive integers. Adjacent divisors satisfying $d_{i+1}=2d_i$ belong to the same block. For $n=1$ the partition consists of the single block $[1]$.",
+      "id": "positive-domain-and-boundaries",
+      "lean_fragment": "def polA401248DivisorBlocks (n : ℕ) : List (List ℕ) :=\n  (n.divisorsAntidiagonalList.map Prod.fst).splitBy\n    (fun a b => decide (b ≤ 2 * a))\n\n/-- The first block has minimum length for every positive integer. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∀ B ∈ polA401248DivisorBlocks n,\n      ((polA401248DivisorBlocks n).map List.length).headD 0 ≤ B.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$ and every $j\\in\\{1,\\ldots,m\\}$,\n$$\n|B_1|\\le |B_j|.\n$$\nIn the notation of OEIS A401248, $a(n)=\\min_{1\\le j\\le m}|B_j|$, and the first entry of row $n$ of A384222 is $|B_1|$. Thus the conjecture asserts $a(n)=\\operatorname{A384222}(n,1)$.",
+      "id": "first-block-minimum-and-oeis-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∀ B ∈ polA401248DivisorBlocks n,\n      ((polA401248DivisorBlocks n).map List.length).headD 0 ≤ B.length",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7a7d77351525302bb0b37cf0bd1b97d43ed411ff",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the sequence equality as the length of the first actual maximal block being at most the length of every actual block. The first block is present for every positive input and therefore attains that minimum.",
+      "credit": "Omar E. Pol proposed A401248 Conjecture 1 on 28 October 2026. The later complete formal proof is credited to TrureTuring, at D5.S3.Factorization.TwoDenseDivisorBlockMinimum.result in commit 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+      "motivation": "A401248 records the least length in each row of the ordered divisor-block array A384222. Pol observed agreement with column one through the first 200 terms and conjectured the equality throughout the positive integers.",
+      "statement": "For each positive integer $n$, write all positive divisors of $n$ exactly once in increasing order as $d_1<d_2<\\cdots<d_r$. Partition this list into maximal contiguous blocks by inserting a cut precisely between successive divisors $d_i$ and $d_{i+1}$ when $d_{i+1}>2d_i$. Denote the resulting blocks, in their order, by $B_1,\\ldots,B_m$.\n\nProve that for every positive integer $n$ and every $j\\in\\{1,\\ldots,m\\}$,\n$$\n|B_1|\\le |B_j|.\n$$\nIn the notation of OEIS A401248, $a(n)=\\min_{1\\le j\\le m}|B_j|$, and the first entry of row $n$ of A384222 is $|B_1|$. Thus the conjecture asserts $a(n)=\\operatorname{A384222}(n,1)$.",
+      "title": "Pol’s OEIS A401248 Conjecture 1 on the minimum length of the first 2-dense divisor block"
+    },
+    "zh": {
+      "contribution": "Lean 将数列等式表述为首个极大连续因数块的长度不超过任一实际块的长度。任一正整数都有首块，因此该下界由首块取到。",
+      "credit": "Omar E. Pol 于 2026 年 10 月 28 日提出 A401248 猜想 1。后来的完整形式化证明归功于 TrureTuring，固定提交 5c944556f920f3b2806b458e82866ad0544e7b5b 中的声明为 D5.S3.Factorization.TwoDenseDivisorBlockMinimum.result。",
+      "motivation": "A401248 记录 A384222 每一行中最短的因数块长度。Omar E. Pol 观察到前 200 项与第一列相符，并猜想这一等式对所有正整数成立。",
+      "statement": "对每个正整数 $n$，将其全部正因数各列一次，按递增顺序记为 $d_1<d_2<\\cdots<d_r$。当且仅当相邻因数满足 $d_{i+1}>2d_i$ 时，在这两个因数之间断开，将整个列表划分为极大的连续块。按顺序将所得各块记为 $B_1,\\ldots,B_m$。\n\n证明对每个正整数 $n$ 和每个 $j\\in\\{1,\\ldots,m\\}$，都有\n$$\n|B_1|\\le |B_j|.\n$$\n按照 OEIS A401248 的记号，$a(n)=\\min_{1\\le j\\le m}|B_j|$，而 A384222 第 $n$ 行的首项为 $|B_1|$。因此该猜想即 $a(n)=\\operatorname{A384222}(n,1)$。",
+      "title": "Pol 的 OEIS A401248 猜想 1：首个 2-稠密因数块的长度最小"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-162941-F6A8-pol-a401248-first-two-dense-divisor-block-minimum",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the list and sole block are both [1], so the comparison is 1 ≤ 1. An adjacent pair at exact ratio two stays joined. A strict ratio above two starts a new block.",
+    "correspondence": {
+      "conclusion": "The length of the first block is at most the length of every block. Since the first block occurs in the partition, it realizes the row minimum and its length is column one of A384222.",
+      "correspondence": "A block position in the finite source row gives a member of the Lean list, and every Lean member appears at a position. Mapping List.length gives the row in its source order, and headD 0 returns its first entry on every positive input.",
+      "definitions": "EXAMPLE and MATHEMATICA use the complete ascending positive divisor list and split precisely at successive pairs a, b with b > 2a. Lean projects the sorted divisor antidiagonal to its first coordinates and uses splitBy with b ≤ 2 * a as the join predicate.",
+      "hypotheses": "OFFSET starts the sequence at n = 1, so the source domain is all positive integers. Lean states exactly 0 < n for n : ℕ and ranges over members of the actual partition.",
+      "reviewer": "site-review-WwXn1zmbIznHYR1v9ydD03M94vZkV89x6nVmxhB0Ous",
+      "scope": "This target covers the full positive domain of Conjecture 1. The separately numbered Conjecture 2 compares with the column A237271(n), identified by the source observation with the right border. The first 200 terms serve as finite evidence.",
+      "source_statement": "OEIS A401248 FORMULA gives Conjecture 1 as a(n) = A384222(n,1). COMMENTS identifies a(n) with the smallest entry of row n of A384222, and the A384222 link describes columns as successive 2-dense sublist lengths."
+    },
+    "dependencies": "The frozen target imports Mathlib for Nat.divisorsAntidiagonalList, List.splitBy, List.length and List.headD. The cited upstream theorem supplies the solution through the identical block definition and the definitionally equal palindrome row head.",
+    "domains": "The variable n is a natural number with 0 < n. All divisors that are listed and all block lengths are natural numbers. The source index j ranges from 1 through the number of actual blocks.",
+    "nonvacuity": "For each positive n, 1 divides n and appears in the list. The split therefore contains a first block, and this member attains the minimum implied by the universal comparison.",
+    "preparer": "site-publication-7a7d77351525302bb0b37cf0bd1b97d43ed411ff",
+    "reviewer": "site-review-WwXn1zmbIznHYR1v9ydD03M94vZkV89x6nVmxhB0Ous",
+    "source_sha256": "57ae409b6c631723bd77c325d5c9968d901c0d7a28e4899decda42e852673260",
+    "target_digest": "6f9c92e91756381f0bfdc7a7505e1278989207279eb0e5bb2acf57703067b931"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Omar E. Pol"
+    ],
+    "locator": "OEIS A401248, FORMULA, Conjecture 1, attributed to Omar E. Pol on 28 October 2026. COMMENTS identifies the sequence with the least entry of row $n$ of A384222. EXAMPLE and MATHEMATICA specify the maximal contiguous blocks.",
+    "path": "README.md",
+    "prior_credit": "Omar E. Pol posed Conjecture 1 on 28 October 2026. TrureTuring supplies a complete formal proof in D5.S3.Factorization.TwoDenseDivisorBlockMinimum.result at commit 5c944556f920f3b2806b458e82866ad0544e7b5b. The theorem constructs the needed dense divisor factor internally and establishes the comparison for every positive integer and every actual maximal block.",
+    "revision": "7a7d77351525302bb0b37cf0bd1b97d43ed411ff",
+    "sha256": "57ae409b6c631723bd77c325d5c9968d901c0d7a28e4899decda42e852673260"
+  },
+  "source_digest": "57ae409b6c631723bd77c325d5c9968d901c0d7a28e4899decda42e852673260",
+  "sources": {
+    "README.md": {
+      "sha256": "57ae409b6c631723bd77c325d5c9968d901c0d7a28e4899decda42e852673260"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The maximal contiguous 2-dense blocks of the increasing divisor list. -/\ndef polA401248DivisorBlocks (n : ℕ) : List (List ℕ) :=\n  (n.divisorsAntidiagonalList.map Prod.fst).splitBy\n    (fun a b => decide (b ≤ 2 * a))\n\n/-- The first block has minimum length for every positive integer. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∀ B ∈ polA401248DivisorBlocks n,\n      ((polA401248DivisorBlocks n).map List.length).headD 0 ≤ B.length\n",
+    "state": "preparing",
+    "target_digest": "6f9c92e91756381f0bfdc7a7505e1278989207279eb0e5bb2acf57703067b931"
+  },
+  "target_id": "proposition"
+}

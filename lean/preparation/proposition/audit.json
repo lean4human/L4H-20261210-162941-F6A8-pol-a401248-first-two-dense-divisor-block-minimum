@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The equality b = 2 * a keeps a pair in the same block. In the source example n = 70, cuts occur between 2 and 5 and between 14 and 35, giving block lengths 2, 4 and 2.",
+      "clause": "increasing-divisors-and-maximal-blocks",
+      "conclusion": "splitBy joins precisely the pairs with b ≤ 2 * a and cuts where b > 2 * a. The ordered output is the full partition into maximal contiguous runs specified in the source.",
+      "definitions": "For positive n, the first coordinates of the divisor antidiagonal are exactly the divisors of n. Their strict ordering gives a duplicate-free increasing list, which is the input to splitBy.",
+      "dependencies": "The fixed upstream file lines 28–38 identify membership in the projected divisor list, and lines 203–205 use the Mathlib strict ordering lemma. Lines 19–21 use the same splitBy predicate as the target.",
+      "hypotheses": "The domain 0 < n is supplied by wishpool_target_prop, ensuring its divisor list represents the positive divisors of a positive integer.",
+      "nonvacuity": "The divisor 1 is present for every positive n, so the split begins with a nonempty first block and its length is defined in the source sense.",
+      "quantifiers": "For every positive n the construction starts from all its positive divisors, and the split rule applies to every successive pair of that ordered list.",
+      "scope_and_credit": "Pol’s A401248 EXAMPLE and the A384222 linked description identify the row objects. The MATHEMATICA rule contributed by Paolo Xausa supplies the explicit weak-inequality join condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the output is [[1]] and the required comparison is 1 ≤ 1. Zero lies outside the positive source domain and the premise 0 < n.",
+      "clause": "positive-domain-and-boundaries",
+      "conclusion": "The comparison includes the singleton case n = 1 and every actual block for any other positive input. The join rule preserves every adjacent equality case.",
+      "definitions": "The adjacent-pair test is decide (b ≤ 2 * a), so equality remains joined. The projected divisor antidiagonal for 1 is the singleton divisor list and splits into one block.",
+      "dependencies": "This boundary reading follows from the divisor antidiagonal and splitBy list operations in the file target. The OEIS offset and published split rule give the same positive domain and equality treatment.",
+      "hypotheses": "The single numerical premise is 0 < n, in agreement with the source offset and A384222 description. Block membership selects the actual blocks being compared.",
+      "nonvacuity": "The actual blocks always include a first block because the divisor 1 occurs. It follows that headD 0 reads a list entry under the target hypothesis.",
+      "quantifiers": "For every n : ℕ satisfying 0 < n, the target considers every member of the block list. The descriptions of n = 1 and adjacent divisors at exact ratio two are consequences within that domain.",
+      "scope_and_credit": "These conditions come from the domain and block convention for Pol’s Conjecture 1. The singleton and equality cases are covered by the unrestricted target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one-block partition the head length equals the only member length. Equal least lengths in several blocks also satisfy the weak comparison.",
+      "clause": "first-block-minimum-and-oeis-equality",
+      "conclusion": "Lean compares the first length to every member length with ≤. Since the first is itself one of those lengths, the universal inequality is equivalent to the row minimum equaling A384222(n,1).",
+      "definitions": "Mapping List.length to the block list gives row n of A384222 in order. Since that list is nonempty, headD 0 returns the first block length. The minimum over that row defines a(n).",
+      "dependencies": "Target.lean uses only Mathlib. At the fixed TrureTuring commit, lines 19–26 give the identical split and quantified claim, line 243 exposes the same row-head expression by definitional equality, and lines 346–380 prove that claim.",
+      "hypotheses": "The comparison assumes a positive n and that B is a member of its actual divisor partition. Both conditions come directly from the positive rows and the valid column positions in the source.",
+      "nonvacuity": "The list contains at least the block containing 1. The lower bound is attained specifically by the first block, so the conclusion determines which entry realizes the minimum.",
+      "quantifiers": "The source uses all positive n and each position j from 1 through m. Lean uses every natural n under 0 < n and every B in the actual block list, which ranges over exactly the blocks represented by those positions.",
+      "scope_and_credit": "Omar E. Pol’s Conjecture 1 is at OEIS A401248 FORMULA line 247, dated 28 October 2026. TrureTuring supplies the later complete formal proof. Conjecture 2 is the independent numbered target at line 249.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a977a3b42a09096a75b32746bd0803d766df8aa6d777713ab9bc0266345dfbdc",
+  "repository": "lean4human/L4H-20261210-162941-F6A8-pol-a401248-first-two-dense-divisor-block-minimum",
+  "reviewer_operation": "site-review-WwXn1zmbIznHYR1v9ydD03M94vZkV89x6nVmxhB0Ous",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A401248 OFFSET, COMMENTS, FORMULA, EXAMPLE and MATHEMATICA give the positive domain, minimum, first-column equality and exact divisor partition. The frozen README and Lean target cover all of Conjecture 1. Membership in the actual ordered partition represents quantification over all its positions, and the first block itself attains the specified minimum. The separately numbered right-border equality belongs to Conjecture 2 at FORMULA line 249.",
+  "source_digest": "57ae409b6c631723bd77c325d5c9968d901c0d7a28e4899decda42e852673260",
+  "target_id": "proposition"
+}
