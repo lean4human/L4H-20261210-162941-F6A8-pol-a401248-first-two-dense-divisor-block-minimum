@@ -24,6 +24,30 @@
           "value": "该猜想将正因数极大 2-稠密连续块的最小长度刻画为递增因数列表首块的长度。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the list and sole block are both [1], so the comparison is 1 ≤ 1. An adjacent pair at exact ratio two stays joined. A strict ratio above two starts a new block.",
+        "correspondence": {
+          "conclusion": "The length of the first block is at most the length of every block. Since the first block occurs in the partition, it realizes the row minimum and its length is column one of A384222.",
+          "correspondence": "A block position in the finite source row gives a member of the Lean list, and every Lean member appears at a position. Mapping List.length gives the row in its source order, and headD 0 returns its first entry on every positive input.",
+          "definitions": "EXAMPLE and MATHEMATICA use the complete ascending positive divisor list and split precisely at successive pairs a, b with b > 2a. Lean projects the sorted divisor antidiagonal to its first coordinates and uses splitBy with b ≤ 2 * a as the join predicate.",
+          "hypotheses": "OFFSET starts the sequence at n = 1, so the source domain is all positive integers. Lean states exactly 0 < n for n : ℕ and ranges over members of the actual partition.",
+          "reviewer": "site-review-WwXn1zmbIznHYR1v9ydD03M94vZkV89x6nVmxhB0Ous",
+          "scope": "This target covers the full positive domain of Conjecture 1. The separately numbered Conjecture 2 compares with the column A237271(n), identified by the source observation with the right border. The first 200 terms serve as finite evidence.",
+          "source_statement": "OEIS A401248 FORMULA gives Conjecture 1 as a(n) = A384222(n,1). COMMENTS identifies a(n) with the smallest entry of row n of A384222, and the A384222 link describes columns as successive 2-dense sublist lengths."
+        },
+        "dependencies": "The frozen target imports Mathlib for Nat.divisorsAntidiagonalList, List.splitBy, List.length and List.headD. The cited upstream theorem supplies the solution through the identical block definition and the definitionally equal palindrome row head.",
+        "domains": "The variable n is a natural number with 0 < n. All divisors that are listed and all block lengths are natural numbers. The source index j ranges from 1 through the number of actual blocks.",
+        "evidence": {
+          "audit_sha256": "621a2254ed1d2a58865e0eef908b294f8533fcba224cff05c5476a431441b617",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a977a3b42a09096a75b32746bd0803d766df8aa6d777713ab9bc0266345dfbdc"
+        },
+        "nonvacuity": "For each positive n, 1 divides n and appears in the list. The split therefore contains a first block, and this member attains the minimum implied by the universal comparison.",
+        "preparer": "site-publication-7a7d77351525302bb0b37cf0bd1b97d43ed411ff",
+        "reviewer": "site-review-WwXn1zmbIznHYR1v9ydD03M94vZkV89x6nVmxhB0Ous",
+        "source_sha256": "57ae409b6c631723bd77c325d5c9968d901c0d7a28e4899decda42e852673260",
+        "target_digest": "6f9c92e91756381f0bfdc7a7505e1278989207279eb0e5bb2acf57703067b931"
+      },
       "source": {
         "authors": [
           "Omar E. Pol"
@@ -34,7 +58,7 @@
         "revision": "7a7d77351525302bb0b37cf0bd1b97d43ed411ff",
         "sha256": "57ae409b6c631723bd77c325d5c9968d901c0d7a28e4899decda42e852673260"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f9c92e91756381f0bfdc7a7505e1278989207279eb0e5bb2acf57703067b931"
     }
   }
